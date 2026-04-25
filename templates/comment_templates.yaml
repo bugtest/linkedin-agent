@@ -1,0 +1,12 @@
+- trigger: "trending"
+  templates:
+    - "Strong take — the implications for {industry} are significant."
+    - "Interesting angle. This is a trend worth watching closely."
+- trigger: "product_launch"
+  templates:
+    - "Impressive launch. {company} is solving a real pain point."
+    - "Solid execution. Curious to see how this plays in the market."
+- trigger: "default"
+  templates:
+    - "Well said. This resonates with what I'm seeing in the CRM space."
+    - "Appreciate you sharing this perspective."
