@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LinkedIn Agent Dashboard</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; margin: 40px; background: #f5f5f5; }
+        .card { background: white; border-radius: 8px; padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .kpi { text-align: center; }
+        .kpi .value { font-size: 2em; font-weight: bold; color: #0a0a0a; }
+        .kpi .label { color: #666; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { color: #666; font-weight: 500; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8em; }
+        .status-new { background: #e8f4ff; color: #0066cc; }
+        .status-pending { background: #fff3e0; color: #e65100; }
+        .status-accepted { background: #e8f5e9; color: #2e7d32; }
+        .status-rejected { background: #ffebee; color: #c62828; }
+        nav { margin-bottom: 24px; }
+        nav a { margin-right: 16px; color: #0066cc; text-decoration: none; }
+        nav a.active { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Overview</a>
+        <a href="/leads">Leads</a>
+        <a href="/research">Research</a>
+        <a href="/settings">Settings</a>
+    </nav>
+
+    <div class="kpi-grid">
+        <div class="card kpi">
+            <div class="value" id="total-leads">-</div>
+            <div class="label">Total Leads</div>
+        </div>
+        <div class="card kpi">
+            <div class="value" id="pending">-</div>
+            <div class="label">Pending</div>
+        </div>
+        <div class="card kpi">
+            <div class="value" id="accepted">-</div>
+            <div class="label">Accepted</div>
+        </div>
+        <div class="card kpi">
+            <div class="value" id="acceptance-rate">-</div>
+            <div class="label">Acceptance Rate</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Recent Leads</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Date Added</th>
+                </tr>
+            </thead>
+            <tbody id="leads-table-body">
+                <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    async function loadStats() {
+        const res = await fetch('/api/stats');
+        const stats = await res.json();
+        document.getElementById('total-leads').textContent = stats.total_leads || 0;
+        document.getElementById('pending').textContent = stats.pending || 0;
+        document.getElementById('accepted').textContent = stats.accepted || 0;
+        document.getElementById('acceptance-rate').textContent = (stats.acceptance_rate || 0) + '%';
+    }
+    async function loadLeads() {
+        const res = await fetch('/api/leads?limit=20');
+        const leads = await res.json();
+        const tbody = document.getElementById('leads-table-body');
+        tbody.innerHTML = leads.map(lead => `
+            <tr>
+                <td>${lead.name || 'Unknown'}</td>
+                <td>${lead.company || '-'}</td>
+                <td><span class="status-badge status-${lead.status}">${lead.status}</span></td>
+                <td>${lead.date_added ? new Date(lead.date_added).toLocaleDateString() : '-'}</td>
+            </tr>
+        `).join('');
+    }
+    loadStats();
+    loadLeads();
+    </script>
+</body>
+</html>
