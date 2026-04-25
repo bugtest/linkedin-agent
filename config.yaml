@@ -1,0 +1,45 @@
+# User identity
+user:
+  name: "Your Name"
+  linkedin_url: "https://www.linkedin.com/in/your-profile"
+
+# Targeting
+targeting:
+  industry: "SaaS / CRM"
+  function: "Founder"
+  geography: "Global"
+
+# Outreach
+outreach:
+  daily_request_cap: 50
+  delay_between_requests_min: 30
+  delay_between_requests_max: 90
+
+# Follow-up (days after acceptance)
+follow_up:
+  stage_1_days: 3
+  stage_2_days: 7
+  stage_3_days: 14
+
+# LLM
+llm:
+  provider: "openai"  # "openai" or "anthropic"
+  model: "gpt-4"
+  api_key: "env:OPENAI_API_KEY"
+
+# Research module
+research:
+  serper_api_key: "env:SERPER_API_KEY"  # optional, for Google search results
+
+# Paths
+paths:
+  templates: "./templates"
+  outputs: "./outputs"
+  data: "./data"
+  cookies: "./data/cookies.json"
+  db: "./data/linkedin_agent.db"
+
+# Dashboard
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
